@@ -1,0 +1,11 @@
+# Optional: trust the host's existing public CA bundle during package installation.
+services:
+  backend:
+    build:
+      secrets: [build_ca]
+  frontend:
+    build:
+      secrets: [build_ca]
+secrets:
+  build_ca:
+    file: ./artifacts/windows-ca.pem
